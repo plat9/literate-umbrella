@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <script>
+//Create a new function named getComputerChoice.
+function getComputerChoice() {
+//Write the code so that getComputerChoice will randomly return either 'rock', 'paper', or 'scissors'.
+  const choices = ['rock', 'paper', 'scissors'];
+  const randomIndex = Math.floor(Math.random() * choices.length);
+  return choices[randomIndex];
+}
+
+//use console.log to test your function
+console.log(getComputerChoice());
+
+//Create a new function named getHumanChoice
+function getHumanChoice() {
+  const userInput = prompt("Enter rock, paper, or scissors:");
+  return userInput.toLowerCase();
+}
+//test your function
+console.log(getHumanChoice());
+//Create two new variables named humanScore and computerScore in the global scope.
+let humanScore = 0;
+let computerScore = 0;
+
+//Create a new function named playRound that will take in two parameters: humanChoice and computerChoice.
+function playRound(humanChoice, computerChoice) {
+//Write the code that will determine the winner of the round.
+  if (humanChoice === computerChoice) {
+    return "It's a tie!";
+  } else if (
+    (humanChoice === 'rock' && computerChoice === 'scissors') ||
+    (humanChoice === 'paper' && computerChoice === 'rock') ||
+    (humanChoice === 'scissors' && computerChoice === 'paper')
+  ) {
+    humanScore++;
+    return "You win this round!";
+  } else {
+    computerScore++;
+    return "Computer wins this round!";
+  }
+}
+// function called playgame to play a 5-round game
+function playGame() {
+  for (let i = 0; i < 5; i++) {
+    const humanChoice = getHumanChoice();
+    const computerChoice = getComputerChoice();
+    console.log(`Round ${i + 1}: You chose ${humanChoice}, Computer chose ${computerChoice}.`);
+    console.log(playRound(humanChoice, computerChoice));
+    console.log(`Score - You: ${humanScore}, Computer: ${computerScore}`);
+  }
+  if (humanScore > computerScore) {
+    console.log("Congratulations! You won the game!");
+  } else if (computerScore > humanScore) {
+    console.log("Computer wins the game! Better luck next time.");
+  } else {
+    console.log("The game is a tie!");
+  }
+}
+//call the playGame function to start the game
+playGame();
+
+
+  </script>
+</body>
+</html>
