@@ -1,67 +1,90 @@
 <!DOCTYPE html>
 <html>
 <body>
-  <script>
-//Create a new function named getComputerChoice.
+
+<!-- Step 1: Create buttons for each choice -->
+<button id="rock">Rock</button>
+<button id="scissors">Scissors</button>
+<button id="paper">Paper</button>
+
+<!-- Step 2: Create a div to display results -->
+<div id="results"></div>
+<div id="score"></div>
+</body>
+<script>
+// Step 3: Get references to your HTML elements
+const resultsDiv = document.querySelector('#results');
+const scoreDiv = document.querySelector('#score');
+const rockButton = document.querySelector('#rock');
+const scissorsButton = document.querySelector('#scissors');
+const paperButton = document.querySelector('#paper');
+
+// Step 4: Create score variables
+let humanScore = 0;
+let computerScore = 0;
+
+// Step 5: Computer's choice function
 function getComputerChoice() {
-//Write the code so that getComputerChoice will randomly return either 'rock', 'paper', or 'scissors'.
   const choices = ['rock', 'paper', 'scissors'];
   const randomIndex = Math.floor(Math.random() * choices.length);
   return choices[randomIndex];
 }
 
-//use console.log to test your function
-console.log(getComputerChoice());
-
-//Create a new function named getHumanChoice
-function getHumanChoice() {
-  const userInput = prompt("Enter rock, paper, or scissors:");
-  return userInput.toLowerCase();
-}
-//test your function
-console.log(getHumanChoice());
-//Create two new variables named humanScore and computerScore in the global scope.
-let humanScore = 0;
-let computerScore = 0;
-
-//Create a new function named playRound that will take in two parameters: humanChoice and computerChoice.
-function playRound(humanChoice, computerChoice) {
-//Write the code that will determine the winner of the round.
+// Step 6: Play one round
+function playRound(humanChoice) {
+  // Get computer's choice
+  const computerChoice = getComputerChoice();
+  
+  // Determine winner
+  let result;
+  
   if (humanChoice === computerChoice) {
-    return "It's a tie!";
+    result = `Tie! Both chose ${humanChoice}`;
   } else if (
     (humanChoice === 'rock' && computerChoice === 'scissors') ||
     (humanChoice === 'paper' && computerChoice === 'rock') ||
     (humanChoice === 'scissors' && computerChoice === 'paper')
   ) {
     humanScore++;
-    return "You win this round!";
+    result = `You win! ${humanChoice} beats ${computerChoice}`;
   } else {
     computerScore++;
-    return "Computer wins this round!";
+    result = `You lose! ${computerChoice} beats ${humanChoice}`;
+  }
+  
+  // Display results on the webpage (instead of console.log)
+  resultsDiv.textContent = result;
+  scoreDiv.textContent = `Score - You: ${humanScore} | Computer: ${computerScore}`;
+  
+  // Check if game is over (first to 5 wins)
+  if (humanScore === 5) {
+    resultsDiv.textContent = "🎉 You won the game!";
+    disableButtons();
+  } else if (computerScore === 5) {
+    resultsDiv.textContent = "😞 Computer won the game!";
+    disableButtons();
   }
 }
-// function called playgame to play a 5-round game
-function playGame() {
-  for (let i = 0; i < 5; i++) {
-    const humanChoice = getHumanChoice();
-    const computerChoice = getComputerChoice();
-    console.log(`Round ${i + 1}: You chose ${humanChoice}, Computer chose ${computerChoice}.`);
-    console.log(playRound(humanChoice, computerChoice));
-    console.log(`Score - You: ${humanScore}, Computer: ${computerScore}`);
-  }
-  if (humanScore > computerScore) {
-    console.log("Congratulations! You won the game!");
-  } else if (computerScore > humanScore) {
-    console.log("Computer wins the game! Better luck next time.");
-  } else {
-    console.log("The game is a tie!");
-  }
+
+// Step 7: Disable buttons when game ends
+function disableButtons() {
+  rockButton.disabled = true;
+  scissorsButton.disabled = true;
+  paperButton.disabled = true;
 }
-//call the playGame function to start the game
-playGame();
 
+// Step 8: Add event listeners to buttons
+rockButton.addEventListener('click', function() {
+  playRound('rock');
+});
 
-  </script>
-</body>
+scissorsButton.addEventListener('click', function() {
+  playRound('scissors');
+});
+
+paperButton.addEventListener('click', function() {
+  playRound('paper');
+});
+
+</script>
 </html>
